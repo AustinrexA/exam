@@ -1,0 +1,12 @@
+RewriteEngine On
+
+# 1. Map /login to login.html
+RewriteRule ^login/?$ login.html [L,QSA]
+
+# 2. Map /signup to login.html
+RewriteRule ^signup/?$ login.html [L,QSA]
+
+# 3. Allow accessing HTML files without extension (e.g., /about -> /about.html)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^(.*)$ $1.html [L]

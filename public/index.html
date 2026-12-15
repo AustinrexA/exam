@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard – AIFOCUZ</title>
+    <meta name="description" content="AIFOCUZ Admin Dashboard for managing infrastructure, applications, and services.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo-container">
+            <img src="logo.png" alt="AIFOCUZ Logo" class="logo" onerror="this.src='https://via.placeholder.com/100x55?text=AIFOCUZ'">
+        </div>
+
+        <nav class="menu" id="sidebarMenu">
+            <a href="#" class="menu-item" data-page="dashboard">Dashboard</a>
+            <a href="#" class="menu-item" data-page="application">Application</a>
+            <a href="#" class="menu-item" data-page="infrastructure">Infrastructure</a>
+            <a href="#" class="menu-item active" data-page="service-management">Service Management</a>
+            <a href="#" class="menu-item" data-page="cybersecurity">Cybersecurity</a>
+            <a href="#" class="menu-item" data-page="reports">Reports</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="top-header">
+            <div class="user-profile" id="userProfile">
+                <div class="user-info" id="userInfoBtn">
+                    <div class="avatar">R</div>
+                    <span class="user-name">Ranjith</span>
+                    <svg class="dropdown-icon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M6 9l6 6 6-6"/>
+                    </svg>
+                </div>
+                <button class="logout-btn" id="logoutBtn">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+                    </svg>
+                    Logout
+                </button>
+            </div>
+        </header>
+
+        <!-- Pages -->
+        <div class="page-container">
+
+
+            <!-- Infrastructure Page -->
+            <div id="page-infrastructure" class="page">
+                <h1 class="page-title">Infrastructure</h1>
+                <div class="cards-grid">
+                    <div class="task-card" id="diskSpaceCard">
+                        <h3>Disk Space</h3>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="output-section">
+                    <h2 class="output-title">Output</h2>
+                    <div class="output-container">
+                        <p class="placeholder-text">Select a task to see results...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service Management Page -->
+            <div id="page-service-management" class="page active">
+                <h1 class="page-title">Service Management</h1>
+                <div class="cards-grid">
+                    <div class="task-card"><h3>Task 1</h3></div>
+                    <div class="task-card"><h3>Task 2</h3></div>
+                    <div class="task-card"><h3>Task 3</h3></div>
+                    <div class="task-card"><h3>Task 4</h3></div>
+                    <div class="task-card"><h3>Task 5</h3></div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="output-section">
+                    <h2 class="output-title">Output</h2>
+                    <div class="output-container">
+                        <p class="placeholder-text">Select a task to see results...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cybersecurity Page -->
+            <div id="page-cybersecurity" class="page">
+                <h1 class="page-title">Cybersecurity</h1>
+                <div class="cards-grid">
+                    <div class="task-card"><h3>Task 1</h3></div>
+                    <div class="task-card"><h3>Task 2</h3></div>
+                    <div class="task-card"><h3>Task 3</h3></div>
+                    <div class="task-card"><h3>Task 4</h3></div>
+                    <div class="task-card"><h3>Task 5</h3></div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="output-section">
+                    <h2 class="output-title">Output</h2>
+                    <div class="output-container">
+                        <p class="placeholder-text">Select a task to see results...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Application Page -->
+            <div id="page-application" class="page">
+                <h1 class="page-title">Application</h1>
+                <div class="cards-grid">
+                    <div class="task-card" id="servicesCard"><h3>Services</h3></div>
+
+                </div>
+
+                <hr class="divider">
+
+                <div class="output-section">
+                    <h2 class="output-title">Output</h2>
+                    <div class="output-container">
+                        <p class="placeholder-text">Select a service to see results...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Page -->
+            <div id="page-reports" class="page">
+                <h1 class="page-title">Reports</h1>
+                <div class="cards-grid">
+                    <div class="task-card"><h3>Task 1</h3></div>
+                    <div class="task-card"><h3>Task 2</h3></div>
+                    <div class="task-card"><h3>Task 3</h3></div>
+                    <div class="task-card"><h3>Task 4</h3></div>
+                    <div class="task-card"><h3>Task 5</h3></div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="output-section">
+                    <h2 class="output-title">Output</h2>
+                    <div class="output-container">
+                        <p class="placeholder-text">Select a task to see results...</p>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- /.page-container -->
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="diskSpaceModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Disk Space Management</h2>
+                <button class="close-modal" id="closeModalBtn">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2C3445" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>SERVER NAME</label>
+                    <input type="text" id="serverNameInput" placeholder="Enter Device Name">
+                </div>
+                <div class="form-group">
+                    <label>ACTION</label>
+                    <select id="actionSelect">
+                        <option>Query</option>
+                        <option>Clear Temp Files</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>USERNAME</label>
+                        <input type="text" id="usernameInput" placeholder="Email">
+                    </div>
+                    <div class="form-group half">
+                        <label>PASSWORD</label>
+                        <input type="password" id="passwordInput" placeholder="••••••••">
+                    </div>
+                </div>
+                <button class="execute-btn" id="executeBtn">Execute Action</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Modal -->
+    <div class="modal-overlay" id="servicesModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Service Management</h2>
+                <button class="close-modal" id="closeServicesModalBtn">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2C3445" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>DESKTOP NAME</label>
+                    <input type="text" id="desktopNameInput" placeholder="Enter Desktop / Computer Name (or . for local)">
+                </div>
+                <div class="form-group">
+                    <label>SERVICE NAME</label>
+                    <input type="text" id="serviceNameInput" placeholder="Enter Service Name (e.g. Spooler)">
+                </div>
+                <div class="form-group">
+                    <label>ACTION</label>
+                    <select id="serviceActionSelect">
+                        <option value="Start">Start</option>
+                        <option value="Stop">Stop</option>
+                        <option value="Query">Query</option>
+                    </select>
+                </div>
+                <button class="execute-btn" id="executeServiceBtn">Execute Action</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

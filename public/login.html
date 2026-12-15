@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIFOCUZ — Authentication</title>
+    <meta name="description" content="Sign in or create your AIFOCUZ account. Human IT Experts.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="auth.css">
+
+    <style>
+      /* Single-admin deployment: public signup and password reset are disabled. */
+      #view-signup, #view-forgot { display: none !important; }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-wrapper">
+
+        <!-- ═══════════════════════════
+         LEFT BRANDING PANEL
+         ═══════════════════════════ -->
+        <aside class="brand-panel">
+
+            <!-- Particle canvas -->
+            <canvas class="particle-canvas" id="particleCanvas"></canvas>
+
+            <!-- Logo -->
+            <div class="brand-logo-wrap">
+                <img src="logo.png" alt="AIFOCUZ" class="brand-logo"
+                    onerror="this.style.display='none';document.getElementById('brandFallback').style.display='flex'">
+                <div id="brandFallback" class="brand-fallback" style="display:none">
+                    <span class="brand-name-fb">AIFOCUZ<sup>™</sup></span>
+                    <span class="brand-tag-fb">Human IT experts</span>
+                </div>
+            </div>
+
+            <!-- Headline -->
+            <div class="brand-headline">
+                <h2>Empowering Businesses<br>Through Intelligent<br><span class="olive-hl">IT Solutions.</span></h2>
+                <div class="hl-bar"></div>
+                <p class="brand-desc">AI FOCUZ delivers smart, secure and scalable IT solutions to help your business
+                    grow with confidence.</p>
+            </div>
+
+            <!-- Brain Hologram Visual -->
+            <div class="brain-scene">
+                <!-- Glow orb -->
+                <div class="glow-orb"></div>
+                <!-- The actual brain image -->
+                <img src="brain.png" alt="Intelligent Brain" class="brain-img"
+                    onerror="this.style.display='none'; document.getElementById('brainSvgFallback').style.display='block'">
+
+                <!-- Fallback Neural network SVG -->
+                <svg id="brainSvgFallback" class="neural-svg" viewBox="0 0 300 260" xmlns="http://www.w3.org/2000/svg"
+                    style="display:none">
+                    <defs>
+                        <filter id="nodeGlow" x="-80%" y="-80%" width="260%" height="260%">
+                            <feGaussianBlur stdDeviation="3" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                        <filter id="centralGlow" x="-150%" y="-150%" width="400%" height="400%">
+                            <feGaussianBlur stdDeviation="8" result="blur" />
+                            <feMerge>
+                                <feMergeNode in="blur" />
+                                <feMergeNode in="SourceGraphic" />
+                            </feMerge>
+                        </filter>
+                        <radialGradient id="brainGrad" cx="50%" cy="50%" r="50%">
+                            <stop offset="0%" stop-color="rgba(230,225,160,1)" />
+                            <stop offset="100%" stop-color="rgba(180,175,110,0.3)" />
+                        </radialGradient>
+                    </defs>
+
+                    <!-- Outer brain rings -->
+                    <ellipse cx="150" cy="120" rx="85" ry="75" stroke="rgba(210,205,150,0.25)" stroke-width="1.5"
+                        fill="none" />
+                    <ellipse cx="150" cy="120" rx="65" ry="57" stroke="rgba(210,205,150,0.35)" stroke-width="1"
+                        fill="none" />
+                    <ellipse cx="150" cy="120" rx="45" ry="38" stroke="rgba(210,205,150,0.45)" stroke-width="0.8"
+                        fill="none" />
+
+                    <!-- Neural connection lines -->
+                    <!-- Tier 1 from center -->
+                    <line x1="150" y1="120" x2="85" y2="72" stroke="rgba(200,195,140,0.5)" stroke-width="0.8" />
+                    <line x1="150" y1="120" x2="215" y2="72" stroke="rgba(200,195,140,0.5)" stroke-width="0.8" />
+                    <line x1="150" y1="120" x2="70" y2="125" stroke="rgba(200,195,140,0.5)" stroke-width="0.8" />
+                    <line x1="150" y1="120" x2="230" y2="125" stroke="rgba(200,195,140,0.5)" stroke-width="0.8" />
+                    <line x1="150" y1="120" x2="95" y2="175" stroke="rgba(200,195,140,0.5)" stroke-width="0.8" />
+                    <line x1="150" y1="120" x2="205" y2="175" stroke="rgba(200,195,140,0.5)" stroke-width="0.8" />
+
+                    <!-- Tier 2 connections -->
+                    <line x1="85" y1="72" x2="50" y2="50" stroke="rgba(200,195,140,0.3)" stroke-width="0.6" />
+                    <line x1="85" y1="72" x2="120" y2="45" stroke="rgba(200,195,140,0.3)" stroke-width="0.6" />
+                    <line x1="215" y1="72" x2="250" y2="50" stroke="rgba(200,195,140,0.3)" stroke-width="0.6" />
+                    <line x1="215" y1="72" x2="180" y2="45" stroke="rgba(200,195,140,0.3)" stroke-width="0.6" />
+                    <line x1="70" y1="125" x2="38" y2="100" stroke="rgba(200,195,140,0.3)" stroke-width="0.6" />
+                    <line x1="70" y1="125" x2="42" y2="155" stroke="rgba(200,195,140,0.3)" stroke-width="0.6" />
+                    <line x1="230" y1="125" x2="262" y2="100" stroke="rgba(200,195,140,0.3)" stroke-width="0.6" />
+                    <line x1="230" y1="125" x2="258" y2="155" stroke="rgba(200,195,140,0.3)" stroke-width="0.6" />
+                    <line x1="95" y1="175" x2="68" y2="200" stroke="rgba(200,195,140,0.3)" stroke-width="0.6" />
+                    <line x1="95" y1="175" x2="118" y2="205" stroke="rgba(200,195,140,0.3)" stroke-width="0.6" />
+                    <line x1="205" y1="175" x2="232" y2="200" stroke="rgba(200,195,140,0.3)" stroke-width="0.6" />
+                    <line x1="205" y1="175" x2="182" y2="205" stroke="rgba(200,195,140,0.3)" stroke-width="0.6" />
+
+                    <!-- Cross connections -->
+                    <line x1="85" y1="72" x2="70" y2="125" stroke="rgba(200,195,140,0.2)" stroke-width="0.5" />
+                    <line x1="215" y1="72" x2="230" y2="125" stroke="rgba(200,195,140,0.2)" stroke-width="0.5" />
+                    <line x1="70" y1="125" x2="95" y2="175" stroke="rgba(200,195,140,0.2)" stroke-width="0.5" />
+                    <line x1="230" y1="125" x2="205" y2="175" stroke="rgba(200,195,140,0.2)" stroke-width="0.5" />
+                    <line x1="85" y1="72" x2="205" y2="175" stroke="rgba(200,195,140,0.12)" stroke-width="0.4" />
+                    <line x1="215" y1="72" x2="95" y2="175" stroke="rgba(200,195,140,0.12)" stroke-width="0.4" />
+
+                    <!-- Tier 1 nodes -->
+                    <circle cx="85" cy="72" r="5" fill="rgba(225,220,155,0.9)" filter="url(#nodeGlow)" />
+                    <circle cx="215" cy="72" r="5" fill="rgba(225,220,155,0.9)" filter="url(#nodeGlow)" />
+                    <circle cx="70" cy="125" r="5" fill="rgba(225,220,155,0.85)" filter="url(#nodeGlow)" />
+                    <circle cx="230" cy="125" r="5" fill="rgba(225,220,155,0.85)" filter="url(#nodeGlow)" />
+                    <circle cx="95" cy="175" r="5" fill="rgba(225,220,155,0.85)" filter="url(#nodeGlow)" />
+                    <circle cx="205" cy="175" r="5" fill="rgba(225,220,155,0.85)" filter="url(#nodeGlow)" />
+
+                    <!-- Tier 2 nodes -->
+                    <circle cx="50" cy="50" r="3.5" fill="rgba(215,210,145,0.7)" />
+                    <circle cx="120" cy="45" r="3.5" fill="rgba(215,210,145,0.7)" />
+                    <circle cx="180" cy="45" r="3.5" fill="rgba(215,210,145,0.7)" />
+                    <circle cx="250" cy="50" r="3.5" fill="rgba(215,210,145,0.7)" />
+                    <circle cx="38" cy="100" r="3" fill="rgba(215,210,145,0.6)" />
+                    <circle cx="42" cy="155" r="3" fill="rgba(215,210,145,0.6)" />
+                    <circle cx="262" cy="100" r="3" fill="rgba(215,210,145,0.6)" />
+                    <circle cx="258" cy="155" r="3" fill="rgba(215,210,145,0.6)" />
+                    <circle cx="68" cy="200" r="3" fill="rgba(215,210,145,0.6)" />
+                    <circle cx="118" cy="205" r="3" fill="rgba(215,210,145,0.6)" />
+                    <circle cx="182" cy="205" r="3" fill="rgba(215,210,145,0.6)" />
+                    <circle cx="232" cy="200" r="3" fill="rgba(215,210,145,0.6)" />
+
+                    <!-- Central glowing node -->
+                    <circle cx="150" cy="120" r="10" fill="url(#brainGrad)" filter="url(#centralGlow)" />
+                    <circle cx="150" cy="120" r="6" fill="rgba(240,235,175,0.95)" />
+
+                    <!-- Wave lines at base -->
+                    <path d="M 40 235 Q 90 220 150 235 Q 210 250 260 235" stroke="rgba(200,195,130,0.4)"
+                        stroke-width="1.5" fill="none" />
+                    <path d="M 30 248 Q 90 233 150 248 Q 212 263 270 248" stroke="rgba(200,195,130,0.25)"
+                        stroke-width="1" fill="none" />
+                </svg>
+                <!-- Platform glow -->
+                <div class="brain-platform"></div>
+            </div>
+
+            <!-- Feature Cards -->
+            <div class="feat-strip">
+                <div class="feat-card">
+                    <div class="feat-icon-wrap">
+                        <!-- Filled Shield with Checkmark -->
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+                        </svg>
+                    </div>
+                    <span class="feat-name">Secure</span>
+                    <span class="feat-desc">Enterprise grade<br>security</span>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon-wrap">
+                        <!-- Filled Brain Icon -->
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M18.8 11.23c.12-.4.2-.81.2-1.23 0-2.21-1.79-4-4-4-1.39 0-2.6.72-3.32 1.81C10.96 6.74 9.54 6 8 6 5.79 6 4 7.79 4 10c0 1.25.59 2.37 1.5 3.09C5.19 13.78 5 14.37 5 15c0 2.21 1.79 4 4 4 1.34 0 2.51-.67 3.23-1.68.25.04.5.07.77.07 2.21 0 4-1.79 4-4 0-.17-.02-.33-.03-.5.98-.6 1.63-1.67 1.63-2.89 0-.89-.35-1.7-.93-2.31zM9 17c-1.1 0-2-.9-2-2s.9-2 2-2h1v4H9zm6 0h-3v-4h3c1.1 0 2 .9 2 2s-.9 2-2 2z" />
+                        </svg>
+                    </div>
+                    <span class="feat-name">Intelligent</span>
+                    <span class="feat-desc">AI powered<br>automation</span>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon-wrap">
+                        <!-- Filled Rocket Icon -->
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M13.13 22.19L11.5 18.36C13.07 17.78 14.54 17 15.9 16c1.37-1.02 2.61-2.19 3.7-3.48l3.83 1.63c-.88 3.51-3.15 6.43-6.19 8.24-.91.54-1.87.97-2.87 1.28l-1.24.52zM4.1 13.91C5.1 14.88 6.27 15.71 7.57 16.37l-3.83 1.63c-.56-1.55-.89-3.21-.95-4.94l1.31-1.27v.01c0 .02.01.07.01.1zM19.95 4.05c-.01 0-.03.01-.05.02L13 2.15c2.32-.48 4.79-.19 6.88 1.05 1.05.62 1.94 1.45 2.59 2.44L20 4.1c-.02-.02-.03-.04-.05-.05zM9.54 6.74C11.5 4.88 13.88 3.53 16.51 2.82l-1.63 3.83c-1.68-.31-3.4-.33-5.06-.05L9.54 6.74zM10.86 10.86c-1.17 1.17-1.17 3.07 0 4.24 1.17 1.17 3.07 1.17 4.24 0 1.17-1.17 1.17-3.07 0-4.24-1.17-1.17-3.07-1.17-4.24 0z" />
+                        </svg>
+                    </div>
+                    <span class="feat-name">Scalable</span>
+                    <span class="feat-desc">Built for growth<br>and performance</span>
+                </div>
+            </div>
+
+            <p class="brand-copyright">© 2024 AI FOCUZ™. All rights reserved.</p>
+        </aside>
+
+        <!-- ═══════════════════════════
+         RIGHT AUTH PANEL
+         ═══════════════════════════ -->
+        <main class="auth-panel">
+
+            <!-- Theme toggle -->
+            <button class="theme-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle theme">
+                <svg id="sunIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5" />
+                    <line x1="12" y1="1" x2="12" y2="3" />
+                    <line x1="12" y1="21" x2="12" y2="23" />
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                    <line x1="1" y1="12" x2="3" y2="12" />
+                    <line x1="21" y1="12" x2="23" y2="12" />
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                </svg>
+                <svg id="moonIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" style="display:none">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                </svg>
+            </button>
+
+            <!-- ── VIEW CONTAINER ── -->
+            <div class="view-container">
+
+                <!-- ══ SIGN IN VIEW ══ -->
+                <div class="view active" id="view-signin">
+                    <div class="auth-card">
+                        <div class="card-head">
+                            <h2 class="card-title">Welcome Back!</h2>
+                            <p class="card-sub">Sign in to continue to your account</p>
+                        </div>
+                        <form id="signinForm" class="auth-form" novalidate>
+                            <div class="field-wrap">
+                                <label>Email Address</label>
+                                <div class="inp-wrap">
+                                    <svg class="inp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                        <polyline points="22,6 12,13 2,6" />
+                                    </svg>
+                                    <input type="email" id="si_email" placeholder="Enter your email"
+                                        autocomplete="email" required>
+                                </div>
+                            </div>
+                            <div class="field-wrap">
+                                <label>Password</label>
+                                <div class="inp-wrap">
+                                    <svg class="inp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                    </svg>
+                                    <input type="password" id="si_pass" placeholder="Enter your password"
+                                        autocomplete="current-password" required>
+                                    <button type="button" class="eye-btn" onclick="toggleEye('si_pass',this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                            <circle cx="12" cy="12" r="3" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="extras-row">
+                                <label class="check-label">
+                                    <input type="checkbox" id="rememberMe" class="hid-check">
+                                    <span class="chk-box"></span>
+                                    Remember Me
+                                </label>
+                                <a href="#" class="link-olive" style="display:none" onclick="goTo(\'forgot\');return false;">Forgot
+                                    Password?</a>
+                            </div>
+                            <div id="si_msg" class="form-msg"></div>
+                            <button type="submit" class="btn-navy btn-full">
+                                Sign In
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                    <polyline points="12 5 19 12 12 19" />
+                                </svg>
+                            </button>
+                            <div class="or-row"><span>or continue with</span></div>
+                            <button type="button" class="btn-google">
+                                <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+                                    <g>
+                                        <path
+                                            d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"
+                                            fill="#4285F4" />
+                                        <path
+                                            d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"
+                                            fill="#34A853" />
+                                        <path
+                                            d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"
+                                            fill="#FBBC05" />
+                                        <path
+                                            d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"
+                                            fill="#EA4335" />
+                                    </g>
+                                </svg>
+                                Continue with Google
+                            </button>
+                            <p class="switch-txt">Don't have an account? <a href="#" class="link-olive fw600"
+                                    style="display:none" onclick="goTo(\'signup\');return false;">Create Account</a></p>
+                        </form>
+                    </div>
+                    <!-- Trust bar -->
+                    <div class="trust-bar">
+                        <div class="trust-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="12" r="10" />
+                                <path d="m9 12 2 2 4-4" />
+                            </svg>
+                            <div><strong>Trusted by Businesses</strong><span>Reliable IT solutions</span></div>
+                        </div>
+                        <div class="trust-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <rect x="3" y="11" width="18" height="11" rx="2" />
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                            </svg>
+                            <div><strong>Data Protection</strong><span>Your data is safe with us</span></div>
+                        </div>
+                        <div class="trust-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.5 2 2 0 0 1 3.59 1.3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.1 6.1l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg>
+                            <div><strong>24/7 Support</strong><span>We are here to help</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══ SIGN UP VIEW ══ -->
+                <div class="view" id="view-signup">
+                    <div class="auth-card">
+                        <div class="card-head">
+                            <h2 class="card-title">Create Account</h2>
+                            <p class="card-sub">Get started with your new account</p>
+                        </div>
+                        <form id="signupForm" class="auth-form" novalidate>
+                            <div class="field-wrap">
+                                <label>Full Name</label>
+                                <div class="inp-wrap">
+                                    <svg class="inp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                        <circle cx="12" cy="7" r="4" />
+                                    </svg>
+                                    <input type="text" id="su_name" placeholder="Enter your full name"
+                                        autocomplete="name">
+                                </div>
+                            </div>
+                            <div class="field-wrap">
+                                <label>Email Address</label>
+                                <div class="inp-wrap">
+                                    <svg class="inp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                        <polyline points="22,6 12,13 2,6" />
+                                    </svg>
+                                    <input type="email" id="su_email" placeholder="Enter your email"
+                                        autocomplete="email" required>
+                                </div>
+                            </div>
+                            <div class="field-wrap">
+                                <label>Phone Number</label>
+                                <div class="inp-wrap">
+                                    <svg class="inp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.5 2 2 0 0 1 3.59 1.3h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.1 6.1l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
+                                    </svg>
+                                    <input type="tel" id="su_phone" placeholder="Enter your phone number"
+                                        autocomplete="tel">
+                                </div>
+                            </div>
+                            <div class="field-wrap">
+                                <label>Company Name <span class="optional-tag">(Optional)</span></label>
+                                <div class="inp-wrap">
+                                    <svg class="inp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
+                                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                                    </svg>
+                                    <input type="text" id="su_company" placeholder="Enter company name">
+                                </div>
+                            </div>
+                            <div class="field-wrap">
+                                <label>Password</label>
+                                <div class="inp-wrap">
+                                    <svg class="inp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                    </svg>
+                                    <input type="password" id="su_pass" placeholder="Create a password"
+                                        autocomplete="new-password" required>
+                                    <button type="button" class="eye-btn" onclick="toggleEye('su_pass',this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                            <circle cx="12" cy="12" r="3" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="field-wrap">
+                                <label>Confirm Password</label>
+                                <div class="inp-wrap">
+                                    <svg class="inp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                                        <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                                    </svg>
+                                    <input type="password" id="su_confirm" placeholder="Confirm your password"
+                                        autocomplete="new-password" required>
+                                    <button type="button" class="eye-btn" onclick="toggleEye('su_confirm',this)">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                                            stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                                            <circle cx="12" cy="12" r="3" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <label class="check-label terms-check">
+                                <input type="checkbox" id="su_terms" class="hid-check">
+                                <span class="chk-box"></span>
+                                I agree to the <a href="#" class="link-olive">Terms &amp; Conditions</a> and <a href="#"
+                                    class="link-olive">Privacy Policy</a>
+                            </label>
+                            <div id="su_msg" class="form-msg"></div>
+                            <button type="submit" class="btn-olive btn-full">
+                                Create Account
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                    <polyline points="12 5 19 12 12 19" />
+                                </svg>
+                            </button>
+                            <div class="or-row"><span>or continue with</span></div>
+                            <button type="button" class="btn-google">
+                                <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+                                    <g>
+                                        <path
+                                            d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844a4.14 4.14 0 0 1-1.796 2.716v2.259h2.908c1.702-1.567 2.684-3.875 2.684-6.615z"
+                                            fill="#4285F4" />
+                                        <path
+                                            d="M9 18c2.43 0 4.467-.806 5.956-2.18l-2.908-2.259c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 0 0 9 18z"
+                                            fill="#34A853" />
+                                        <path
+                                            d="M3.964 10.71A5.41 5.41 0 0 1 3.682 9c0-.593.102-1.17.282-1.71V4.958H.957A8.996 8.996 0 0 0 0 9c0 1.452.348 2.827.957 4.042l3.007-2.332z"
+                                            fill="#FBBC05" />
+                                        <path
+                                            d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 0 0 .957 4.958L3.964 6.29C4.672 4.163 6.656 3.58 9 3.58z"
+                                            fill="#EA4335" />
+                                    </g>
+                                </svg>
+                                Continue with Google
+                            </button>
+                            <p class="switch-txt">Already have an account? <a href="#" class="link-olive fw600"
+                                    onclick="goTo('signin');return false;">Sign In</a></p>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- ══ FORGOT PASSWORD VIEW ══ -->
+                <div class="view" id="view-forgot">
+                    <div class="auth-card forgot-card">
+                        <button class="back-link" onclick="goTo('signin')">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="19" y1="12" x2="5" y2="12" />
+                                <polyline points="12 19 5 12 12 5" />
+                            </svg>
+                            Back to Sign In
+                        </button>
+                        <div class="forgot-icon-wrap">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                <polyline points="22,6 12,13 2,6" />
+                            </svg>
+                        </div>
+                        <div class="card-head center-head">
+                            <h2 class="card-title">Forgot Password?</h2>
+                            <p class="card-sub">Enter your email address to receive a password reset link.</p>
+                        </div>
+                        <form id="forgotForm" class="auth-form" novalidate>
+                            <div class="field-wrap">
+                                <label>Email Address</label>
+                                <div class="inp-wrap">
+                                    <svg class="inp-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                                        <path
+                                            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                        <polyline points="22,6 12,13 2,6" />
+                                    </svg>
+                                    <input type="email" id="fp_email" placeholder="Enter your email address"
+                                        autocomplete="email" required>
+                                </div>
+                            </div>
+                            <div id="fp_msg" class="form-msg"></div>
+                            <button type="submit" class="btn-navy btn-full">
+                                Send Reset Link
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                    stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="22" y1="2" x2="11" y2="13" />
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- ══ EMAIL VERIFICATION VIEW ══ -->
+                <div class="view" id="view-verify">
+                    <div class="auth-card verify-card">
+                        <div class="verify-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg>
+                        </div>
+                        <div class="card-head center-head">
+                            <h2 class="card-title">Verify Your Email</h2>
+                            <p class="card-sub verify-sub">A verification email has been sent to<br><strong
+                                    id="verifyEmailDisplay"></strong></p>
+                            <p class="verify-note">Please verify your email before signing in.</p>
+                        </div>
+                        <div class="verify-steps">
+                            <div class="vstep"><span class="vstep-num">1</span><span>Check your inbox</span></div>
+                            <div class="vstep"><span class="vstep-num">2</span><span>Click the verification link</span>
+                            </div>
+                            <div class="vstep"><span class="vstep-num">3</span><span>Return to sign in</span></div>
+                        </div>
+                        <button class="btn-navy btn-full" onclick="goTo('signin')" style="margin-top:24px">
+                            Back to Login
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                                stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </button>
+                        <p class="switch-txt" style="margin-top:16px">Didn't receive the email? <a href="#"
+                                class="link-olive fw600">Resend</a></p>
+                    </div>
+                </div>
+
+            </div><!-- /view-container -->
+        </main>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>
